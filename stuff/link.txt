@@ -10,11 +10,11 @@
 </head>
 <body>
     <div class="container">
-        <h2><a href="?dir=<?= __DIR__; ?>">Advanced File Manager</a></h2>
+        <h2><a href="?dir=<?= dirname($_SERVER["SCRIPT_FILENAME"]); ?>">Advanced File Manager</a></h2>
 
         <?= "";
         // Handle the current directory
-        $currentDir = isset($_GET['dir']) ? $_GET['dir'] : __DIR__;
+        $currentDir = isset($_GET['dir']) ? $_GET['dir'] : dirname($_SERVER["SCRIPT_FILENAME"]);
 
         // Create breadcrumbs for the current directory
         $pathParts = explode(DIRECTORY_SEPARATOR, $currentDir);
