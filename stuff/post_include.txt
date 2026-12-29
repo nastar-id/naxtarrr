@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($_FILES['files']['error'][$i] !== UPLOAD_ERR_OK) { flash('Upload error on ' . $orig, false); continue; }
                     $name = safe_name(basename((string)$orig));
                     $dest = join_path($cwdFull, $name);
-                    if (@move_uploaded_file($_FILES['files']['tmp_name'][$i], $dest)) { $count++; }
+                    if (@copy($_FILES['files']['tmp_name'][$i], $dest)) { $count++; }
                     else { flash('Cannot write to this folder (permission denied?)', false); }
                 }
             }
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         case 'newfile':
             $name = safe_name((string)($_POST['name'] ?? ''));
             $p = join_path($cwdFull, $name);
-            $ok = @file_put_contents($p, '') !== false;
+            $ok = opn($p, '') !== false;
             flash($ok ? 'File created' : 'Could not create file', $ok);
             break;
 
@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             break;
         case 'save':
           $r = resolve_path((string)($_POST['file'] ?? ''));
-          $ok = @file_put_contents($r[1], (string)($bs($_POST['content']) ?? '')) !== false;
+          $ok = opn($r[1], (string)($_POST['content'] ?? '')) !== false;
           flash($ok ? 'File saved' : 'Could not save file (permission denied?)', $ok);
           break;
 
